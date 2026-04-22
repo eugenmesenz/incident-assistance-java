@@ -33,7 +33,7 @@ The application implements a clear pipeline with separate stages:
     {
       "title": "string",
       "reasoning": "string",
-      "next_steps": ["string", "string"]
+      "nextSteps": ["string", "string"]
     }
   ]
 }

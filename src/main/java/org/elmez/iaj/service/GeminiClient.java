@@ -3,15 +3,18 @@ package org.elmez.iaj.service;
 import com.google.genai.Client;
 import com.google.genai.Pager;
 import com.google.genai.types.*;
+import org.elmez.iaj.config.LLMProperties;
 import org.springframework.stereotype.Service;
 
 @Service
 public class GeminiClient {
 
+    private final LLMProperties llmProperties;
     private final Client client;
 
-    public GeminiClient() {
-        String apiKey = System.getenv("GEMINI_API_KEY");
+    public GeminiClient(LLMProperties llmProperties) {
+        this.llmProperties = llmProperties;
+        final String apiKey = System.getenv("GEMINI_API_KEY");
 
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("GEMINI_API_KEY is not set");
@@ -24,11 +27,11 @@ public class GeminiClient {
 
     public String call(String prompt) {
         try {
-            GenerateContentResponse response = client.models.generateContent(
-                    "models/gemini-2.5-flash",
+            final GenerateContentResponse response = client.models.generateContent(
+                    llmProperties.getModel(),
                     prompt,
                     GenerateContentConfig.builder()
-                            .temperature(0.2f)
+                            .temperature(llmProperties.getTemperature())
                             .build()
             );
 
@@ -46,8 +49,8 @@ public class GeminiClient {
 
     public ListModelsResponse listModels() {
         try {
-            Pager<Model> pager = client.models.list(ListModelsConfig.builder().build());
-            java.util.List<Model> models = new java.util.ArrayList<>();
+            final Pager<Model> pager = client.models.list(ListModelsConfig.builder().build());
+            final java.util.List<Model> models = new java.util.ArrayList<>();
             
             for (Model model : pager) {
                 models.add(model);

@@ -27,7 +27,7 @@ Return JSON:
     {
       "title": "...",
       "reasoning": "...",
-      "next_steps": ["...", "..."]
+      "nextSteps": ["...", "..."]
     }
   ]
 }

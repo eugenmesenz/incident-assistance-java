@@ -16,7 +16,7 @@ public class ResponseValidator {
     private final ObjectMapper mapper = new ObjectMapper();
 
     public Optional<IncidentResponse> validate(String raw) {
-        ValidationResult result = validateAndParse(raw);
+        final ValidationResult result = validateAndParse(raw);
         if (!result.isValid()) {
             return Optional.empty();
         } else {
@@ -26,7 +26,7 @@ public class ResponseValidator {
 
     public ValidationResult validateAndParse(String response) {
         try {
-            JsonNode jsonNode = mapper.readTree(response);
+            final JsonNode jsonNode = mapper.readTree(response);
             
             if (!jsonNode.isObject()) {
                 return ValidationResult.error("Response is not a valid JSON object");
@@ -44,7 +44,7 @@ public class ResponseValidator {
                 return ValidationResult.error("Missing 'severity' field");
             }
             
-            String severity = jsonNode.get("severity").asText();
+            final String severity = jsonNode.get("severity").asText();
             if (!isValidSeverity(severity)) {
                 return ValidationResult.error(String.format("Invalid severity value: %s. Must be 'low', 'medium', or 'high'", severity));
             }
@@ -59,13 +59,13 @@ public class ResponseValidator {
             }
             
             for (JsonNode hypothesis : hypotheses) {
-                ValidationResult hypothesisValidation = validateHypothesis(hypothesis);
+                final ValidationResult hypothesisValidation = validateHypothesis(hypothesis);
                 if (!hypothesisValidation.isValid()) {
                     return hypothesisValidation;
                 }
             }
             
-            IncidentResponse incidentResponse = mapper.treeToValue(jsonNode, IncidentResponse.class);
+            final IncidentResponse incidentResponse = mapper.treeToValue(jsonNode, IncidentResponse.class);
             return ValidationResult.success(incidentResponse);
             
         } catch (Exception e) {
@@ -73,7 +73,7 @@ public class ResponseValidator {
         }
     }
     
-    private ValidationResult validateHypothesis(JsonNode hypothesis) {
+    private ValidationResult validateHypothesis(final JsonNode hypothesis) {
         if (!hypothesis.isObject()) {
             return ValidationResult.error("Each hypothesis must be an object");
         }
@@ -86,13 +86,13 @@ public class ResponseValidator {
             return ValidationResult.error("Hypothesis missing or empty 'reasoning' field");
         }
         
-        if (!hypothesis.has("next_steps")) {
-            return ValidationResult.error("Hypothesis missing 'next_steps' field");
+        if (!hypothesis.has("nextSteps")) {
+            return ValidationResult.error("Hypothesis missing 'nextSteps' field");
         }
         
-        JsonNode nextSteps = hypothesis.get("next_steps");
+        final JsonNode nextSteps = hypothesis.get("nextSteps");
         if (!nextSteps.isArray() || nextSteps.isEmpty()) {
-            return ValidationResult.error("Hypothesis 'next_steps' must be a non-empty array");
+            return ValidationResult.error("Hypothesis 'nextSteps' must be a non-empty array");
         }
         
         for (JsonNode step : nextSteps) {
@@ -104,7 +104,7 @@ public class ResponseValidator {
         return ValidationResult.success();
     }
     
-    private boolean isValidSeverity(String severity) {
+    private boolean isValidSeverity(final String severity) {
         return "low".equalsIgnoreCase(severity) || 
                "medium".equalsIgnoreCase(severity) || 
                "high".equalsIgnoreCase(severity);
@@ -116,13 +116,17 @@ public class ResponseValidator {
         private final String error;
         private final IncidentResponse response;
         
-        private ValidationResult(boolean valid, String error, IncidentResponse response) {
+        private ValidationResult(
+                final boolean valid,
+                final String error,
+                final IncidentResponse response
+        ) {
             this.valid = valid;
             this.error = error;
             this.response = response;
         }
         
-        public static ValidationResult success(IncidentResponse response) {
+        public static ValidationResult success(final IncidentResponse response) {
             return new ValidationResult(true, null, response);
         }
         
@@ -130,7 +134,7 @@ public class ResponseValidator {
             return new ValidationResult(true, null, null);
         }
         
-        public static ValidationResult error(String error) {
+        public static ValidationResult error(final String error) {
             return new ValidationResult(false, error, null);
         }
     }

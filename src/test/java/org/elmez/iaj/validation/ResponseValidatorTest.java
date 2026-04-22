@@ -28,7 +28,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status", "Monitor response times"]
+                        "nextSteps": ["Check provider status", "Monitor response times"]
                     }
                 ]
             }
@@ -55,12 +55,12 @@ class ResponseValidatorTest {
                     {
                         "title": "Connection leak in reporting service",
                         "reasoning": "Reporting queries not properly closing connections",
-                        "next_steps": ["Check connection pool metrics", "Review query code"]
+                        "nextSteps": ["Check connection pool metrics", "Review query code"]
                     },
                     {
                         "title": "Insufficient pool size",
                         "reasoning": "Current pool size cannot handle peak load",
-                        "next_steps": ["Increase pool size", "Add monitoring alerts"]
+                        "nextSteps": ["Increase pool size", "Add monitoring alerts"]
                     }
                 ]
             }
@@ -83,7 +83,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status", "Monitor response times"]
+                        "nextSteps": ["Check provider status", "Monitor response times"]
                     }
                 ]
             """; // Missing closing brace
@@ -104,7 +104,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -127,7 +127,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -149,7 +149,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -171,7 +171,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -194,7 +194,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -267,7 +267,7 @@ class ResponseValidatorTest {
                 "hypotheses": [
                     {
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -290,7 +290,7 @@ class ResponseValidatorTest {
                     {
                         "title": "",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -312,7 +312,7 @@ class ResponseValidatorTest {
                 "hypotheses": [
                     {
                         "title": "Payment provider timeout",
-                        "next_steps": ["Check provider status"]
+                        "nextSteps": ["Check provider status"]
                     }
                 ]
             }
@@ -343,7 +343,7 @@ class ResponseValidatorTest {
         ResponseValidator.ValidationResult result = validator.validateAndParse(jsonWithHypothesisMissingNextSteps);
 
         assertFalse(result.isValid());
-        assertEquals("Hypothesis missing 'next_steps' field", result.getError());
+        assertEquals("Hypothesis missing 'nextSteps' field", result.getError());
     }
 
     @Test
@@ -357,7 +357,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": []
+                        "nextSteps": []
                     }
                 ]
             }
@@ -366,7 +366,7 @@ class ResponseValidatorTest {
         ResponseValidator.ValidationResult result = validator.validateAndParse(jsonWithHypothesisEmptyNextSteps);
 
         assertFalse(result.isValid());
-        assertEquals("Hypothesis 'next_steps' must be a non-empty array", result.getError());
+        assertEquals("Hypothesis 'nextSteps' must be a non-empty array", result.getError());
     }
 
     @Test
@@ -380,7 +380,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": "not an array"
+                        "nextSteps": "not an array"
                     }
                 ]
             }
@@ -389,7 +389,7 @@ class ResponseValidatorTest {
         ResponseValidator.ValidationResult result = validator.validateAndParse(jsonWithNextStepsNotArray);
 
         assertFalse(result.isValid());
-        assertEquals("Hypothesis 'next_steps' must be a non-empty array", result.getError());
+        assertEquals("Hypothesis 'nextSteps' must be a non-empty array", result.getError());
     }
 
     @Test
@@ -403,7 +403,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status", ""]
+                        "nextSteps": ["Check provider status", ""]
                     }
                 ]
             }
@@ -426,7 +426,7 @@ class ResponseValidatorTest {
                     {
                         "title": "Payment provider timeout",
                         "reasoning": "External provider experiencing high latency",
-                        "next_steps": ["Check provider status", 123]
+                        "nextSteps": ["Check provider status", 123]
                     }
                 ]
             }
@@ -450,7 +450,7 @@ class ResponseValidatorTest {
                         {
                             "title": "Payment provider timeout",
                             "reasoning": "External provider experiencing high latency",
-                            "next_steps": ["Check provider status"]
+                            "nextSteps": ["Check provider status"]
                         }
                     ]
                 }
@@ -477,7 +477,7 @@ class ResponseValidatorTest {
                         {
                             "title": "Payment provider timeout",
                             "reasoning": "External provider experiencing high latency",
-                            "next_steps": ["Check provider status"]
+                            "nextSteps": ["Check provider status"]
                         }
                     ]
                 }
@@ -487,5 +487,65 @@ class ResponseValidatorTest {
 
             assertTrue(result.isValid(), "Severity '" + severity + "' should be valid");
         }
+    }
+
+    @Test
+    void validateAndParse_WithJsonWrapper_ReturnsError() {
+        String jsonWithWrapper = """
+            ```json
+            {
+                "category": "Payment",
+                "summary": "Payment processing delays",
+                "severity": "high",
+                "hypotheses": [
+                    {
+                        "title": "Payment provider timeout",
+                        "reasoning": "External provider experiencing high latency",
+                        "nextSteps": ["Check provider status"]
+                    }
+                ]
+            }
+            ```
+            """;
+
+        ResponseValidator.ValidationResult result = validator.validateAndParse(jsonWithWrapper);
+
+        assertFalse(result.isValid());
+        assertTrue(result.getError().contains("Failed to parse JSON"));
+    }
+
+    @Test
+    void validate_CleanedJsonWrapper_ReturnsSuccess() {
+        String jsonWithWrapper = """
+            ```json
+            {
+                "category": "Payment",
+                "summary": "Payment processing delays",
+                "severity": "high",
+                "hypotheses": [
+                    {
+                        "title": "Payment provider timeout",
+                        "reasoning": "External provider experiencing high latency",
+                        "nextSteps": ["Check provider status"]
+                    }
+                ]
+            }
+            ```
+            """;
+
+        // Simulate cleaning like in GeminiClient
+        String cleanedJson = jsonWithWrapper
+                .replace("```json", "")
+                .replace("```", "")
+                .trim();
+
+        Optional<IncidentResponse> result = validator.validate(cleanedJson);
+
+        assertTrue(result.isPresent());
+        IncidentResponse response = result.get();
+        assertEquals("Payment", response.getCategory());
+        assertEquals("Payment processing delays", response.getSummary());
+        assertEquals(IncidentResponse.Severity.HIGH, response.getSeverity());
+        assertEquals(1, response.getHypotheses().size());
     }
 }

@@ -4,6 +4,15 @@ server:
 spring:
   application:
     name: incident-assistance-java
+  cache:
+    type: simple
+    cache-names:
+      - validIncidentResponses
+
+llm:
+  temperature: 0.2
+  max-retries: 2
+  model: "models/gemini-2.5-flash"
 
 gemini:
   api:
