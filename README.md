@@ -89,6 +89,10 @@ curl -X POST http://localhost:8080/analyze -H "Content-Type: application/json" -
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:8080/analyze" -Method Post -ContentType "application/json" -Body '{ "incident": "Payment service is experiencing timeouts and users cannot complete transactions" }'
 ```
+```browser
+http://localhost:8080/analyze/models
+```
+
 ## Project Structure
 
 ```
