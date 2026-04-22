@@ -14,7 +14,7 @@ The application implements a clear pipeline with separate stages:
 
 ## API Endpoint
 
-**POST** `/analyze`
+**POST** `/api/analyze`
 
 ### Request Body
 ```json
@@ -90,7 +90,7 @@ curl -X POST http://localhost:8080/analyze -H "Content-Type: application/json" -
 Invoke-RestMethod -Uri "http://localhost:8080/analyze" -Method Post -ContentType "application/json" -Body '{ "incident": "Payment service is experiencing timeouts and users cannot complete transactions" }'
 ```
 ```browser
-http://localhost:8080/analyze/models
+http://localhost:8080/api/models
 ```
 
 ## Project Structure
