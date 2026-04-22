@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: incident-assistance-java
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}
+
+logging:
+  level:
+    org.elmez.iaj: DEBUG
